@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F0F0F">
+<title>BiRAGAS · How We Are Validated · Ayass BioScience · MMXXVI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4EFE7;--paper-deep:#E8E0CF;--paper-soft:#FAF6EE;--ink:#0F0F0F;--ink-soft:#2A2A2A;--rule:#11111122;--red:#E63946;--red-deep:#B82C36;--mustard:#D4A017;--cobalt:#1E40AF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.55;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:0.42;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:300px 300px}
+.deck{position:fixed;inset:0;display:flex;flex-direction:column}
+.masthead{flex-shrink:0;background:var(--ink);color:var(--paper);padding:10px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:"DM Mono",ui-monospace,monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;z-index:50}
+.masthead .brand{display:flex;gap:18px;align-items:center}
+.masthead .brand .b{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 96,"wght" 700,"SOFT" 50,"WONK" 1;font-size:22px;text-transform:none;letter-spacing:-0.02em;color:var(--paper)}
+.masthead .brand .b .dot{color:var(--red)}
+.masthead .meta{color:#e8e0cfaa}
+.masthead .controls{display:flex;gap:10px}
+.btn{background:transparent;color:var(--paper);border:1px solid #ffffff55;padding:5px 12px;font-family:"DM Mono";font-size:11px;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all 0.18s}
+.btn:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.on{background:var(--red);color:var(--paper);border-color:var(--red)}
+.btn .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:middle}
+.btn.on .dot{background:var(--paper);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0.2}}
+.stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 0.5s ease;overflow-y:auto}
+.slide.active{opacity:1;visibility:visible}
+.footer{flex-shrink:0;background:var(--paper-deep);border-top:1px solid var(--ink);padding:10px 36px;display:flex;align-items:center;gap:24px;font-family:"DM Mono";font-size:12px;letter-spacing:0.18em;text-transform:uppercase;z-index:50}
+.footer .nav-btn{background:var(--ink);color:var(--paper);border:none;padding:6px 16px;font-family:"DM Mono";font-size:14px;letter-spacing:0.18em;cursor:pointer;transition:background 0.18s}
+.footer .nav-btn:disabled{background:#888;cursor:not-allowed}
+.footer .nav-btn:hover:not(:disabled){background:var(--red)}
+.footer .counter{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 36,"wght" 600;font-size:24px;letter-spacing:-0.01em;min-width:90px;text-align:center}
+.footer .counter .of{color:var(--red);margin:0 6px}
+.footer .progress{flex:1;height:4px;background:#0001;position:relative;overflow:hidden}
+.footer .bar{position:absolute;left:0;top:0;height:100%;background:var(--red);transition:width 0.35s ease}
+.footer .scrubber{display:flex;gap:4px;max-width:42%;overflow:hidden}
+.footer .pip{width:8px;height:8px;background:#0002;cursor:pointer;transition:all 0.18s;border-radius:50%;flex-shrink:0}
+.footer .pip.done{background:var(--ink)}
+.footer .pip.active{background:var(--red);transform:scale(1.6)}
+.spread{position:relative;width:100%;height:100%;padding:42px 80px 60px}
+.folio{display:flex;justify-content:space-between;align-items:center;font-family:"DM Mono";font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.folio .pill{background:var(--ink);color:var(--paper);padding:3px 10px}
+.folio .pill.accent{background:var(--accent,var(--red))}
+.corner{position:absolute;width:30px;height:30px;border:2px solid var(--ink);pointer-events:none}
+.corner.tl{top:30px;left:30px;border-right:none;border-bottom:none}
+.corner.tr{top:30px;right:30px;border-left:none;border-bottom:none}
+.corner.bl{bottom:48px;left:30px;border-right:none;border-top:none}
+.corner.br{bottom:48px;right:30px;border-left:none;border-top:none}
+.cover{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
+.cover .eyebrow{font-family:"DM Mono";font-size:14px;letter-spacing:0.32em;text-transform:uppercase;color:var(--red);margin-bottom:28px;display:flex;align-items:center;gap:14px}
+.cover .eyebrow::before{content:"";width:50px;height:1px;background:var(--ink-soft)}
+.cover h1{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 144,"wght" 380,"SOFT" 100,"WONK" 1;font-size:clamp(70px,9.5vw,156px);line-height:0.94;letter-spacing:-0.035em;color:var(--ink);margin-bottom:26px;cursor:pointer}
+.cover h1 .splash{background:var(--red);color:var(--paper);padding:0 0.1em;display:inline-block;transform:rotate(-1.5deg)}
+.cover .sub{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 96,"wght" 400;font-size:clamp(22px,2.4vw,42px);line-height:1.22;color:var(--ink-soft);max-width:1400px}
+.cover .sub .acc{color:var(--red);font-weight:600}
+.cover .meta-row{margin-top:48px;font-family:"DM Mono";font-size:13px;letter-spacing:0.28em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.cover .meta-row .pill{background:var(--ink);color:var(--paper);padding:3px 10px}
+.cover .meta-row .pill.red{background:var(--red)}
+.body-slide{display:flex;flex-direction:column;padding:42px 80px 60px;height:100%}
+.body-slide .eyebrow{font-family:"DM Mono";font-size:13px;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent,var(--red));margin-top:14px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.body-slide h2{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 144,"wght" 480,"SOFT" 100,"WONK" 1;font-size:clamp(42px,5.8vw,98px);line-height:0.98;letter-spacing:-0.028em;color:var(--ink);margin-bottom:26px;max-width:1500px;cursor:pointer}
+.body-slide h2 em{font-style:italic;color:var(--accent,var(--red))}
+.body-slide h2 .splash{background:var(--accent,var(--red));color:var(--paper);padding:0 0.1em;display:inline-block;transform:rotate(-1deg)}
+.body-slide .body-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;flex:1;align-items:start}
+.body-slide .body-grid.single{grid-template-columns:1fr;max-width:1500px}
+.body-slide .lede{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 96,"wght" 400;font-size:clamp(20px,2.1vw,34px);line-height:1.36;color:var(--ink);padding-left:22px;border-left:4px solid var(--accent,var(--red));max-width:1100px}
+.body-slide .lede strong,.body-slide .lede em{font-style:italic;font-weight:500;color:var(--accent,var(--red))}
+.body-slide .lede .num{font-family:"Fraunces";font-weight:800;font-variation-settings:"opsz" 96,"wght" 800;color:var(--accent,var(--red));font-style:normal}
+.body-slide .side{font-family:"Newsreader";font-size:17px;line-height:1.58;color:var(--ink-soft)}
+.body-slide .side .pull{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 96,"wght" 500;font-size:26px;line-height:1.24;color:var(--ink);margin-bottom:18px;padding-bottom:18px;border-bottom:2px solid var(--accent,var(--red))}
+.body-slide .side .pull::before{content:"❡ ";color:var(--accent,var(--red));font-style:normal}
+.body-slide .side em{font-style:italic;color:var(--accent,var(--red))}
+.body-slide .side .num{font-family:"Fraunces";font-weight:700;color:var(--accent,var(--red));font-style:normal}
+.body-slide .footnote{margin-top:24px;font-family:"DM Mono";font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-soft);max-width:1500px}
+.body-slide .audio-hint{position:absolute;bottom:74px;right:60px;font-family:"DM Mono";font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-soft);opacity:0.65}
+.body-slide .audio-hint::before{content:"▷ ";color:var(--accent,var(--red))}
+.cards-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;flex:1;align-content:start}
+.card{background:var(--paper-soft);border:1px solid var(--rule);padding:26px 24px;position:relative;border-top:6px solid var(--accent,var(--red))}
+.card .num{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 96,"wght" 800;font-size:64px;line-height:1;color:var(--accent,var(--red));margin-bottom:12px}
+.card .card-label{font-family:"DM Mono";font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.card .card-desc{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 36,"wght" 400;font-size:17px;line-height:1.4;color:var(--ink-soft)}
+.pipeline-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 28px;padding:6px 0}
+.pipe-node{font-family:"DM Mono";font-size:13px;letter-spacing:0.16em;padding:12px 20px;border:1.5px solid var(--ink);background:var(--paper-soft);color:var(--ink);text-transform:uppercase}
+.pipe-node.dossier{background:var(--mustard);color:var(--ink);font-weight:700}
+.pipe-arrow{font-size:22px;color:var(--accent,var(--red))}
+.close-slide{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 100px}
+.close-slide .corner{border-color:var(--paper)}
+.close-slide .eyebrow{font-family:"DM Mono";font-size:13px;letter-spacing:0.32em;text-transform:uppercase;color:var(--red);margin-bottom:46px;display:inline-flex;gap:14px;align-items:center}
+.close-slide .eyebrow::before,.close-slide .eyebrow::after{content:"";width:50px;height:1px;background:var(--red)}
+.close-slide .manifesto{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 144,"wght" 400,"SOFT" 100,"WONK" 1;font-size:clamp(46px,6.3vw,94px);line-height:1.08;letter-spacing:-0.025em;color:var(--paper);max-width:1500px;cursor:pointer}
+.close-slide .manifesto .next{margin-top:24px}
+.close-slide .manifesto .acc{color:var(--red);font-weight:600}
+.close-slide .manifesto .period{display:inline-block;width:0.22em;height:0.22em;background:var(--red);border-radius:50%;margin-left:0.05em;transform:translateY(0.06em)}
+.close-slide .tag{margin-top:64px;font-family:"DM Mono";font-size:13px;letter-spacing:0.3em;text-transform:uppercase;color:#ffffff80}
+.now-playing{position:fixed;bottom:88px;left:36px;background:var(--ink);color:var(--paper);padding:10px 16px;font-family:"DM Mono";font-size:11px;letter-spacing:0.18em;text-transform:uppercase;border-left:3px solid var(--red);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(20px);transition:all 0.3s ease;z-index:80;pointer-events:none;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now-playing.on{opacity:1;transform:translateY(0)}
+.now-playing .eq{display:inline-flex;gap:2px;height:14px;align-items:end;flex-shrink:0}
+.now-playing .eq span{width:3px;background:var(--red);transform-origin:bottom;animation:eq 0.9s ease-in-out infinite}
+.now-playing .eq span:nth-child(1){height:60%;animation-delay:0s}
+.now-playing .eq span:nth-child(2){height:100%;animation-delay:0.2s}
+.now-playing .eq span:nth-child(3){height:70%;animation-delay:0.4s}
+.now-playing .eq span:nth-child(4){height:90%;animation-delay:0.1s}
+@keyframes eq{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
+.swipe-hint{display:none;position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(15,15,15,0.78);color:var(--paper);padding:6px 12px;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;border-radius:14px;pointer-events:none;animation:hint-fade 4s ease-out forwards 1}
+@keyframes hint-fade{0%,30%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media (max-width:600px){.swipe-hint{display:block}}
+.side-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:70;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:rgba(15,15,15,0.72);color:var(--paper);border:2px solid rgba(244,239,231,0.45);cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all 0.22s ease;font-family:"DM Mono",ui-monospace,monospace;font-size:34px;font-weight:300;line-height:1;padding:0;user-select:none}
+.side-nav:hover:not(:disabled){background:var(--red);border-color:var(--red);box-shadow:0 10px 28px rgba(230,57,70,0.4);transform:translateY(-50%) scale(1.06)}
+.side-nav:active:not(:disabled){transform:translateY(-50%) scale(0.94)}
+.side-nav:disabled{opacity:0.22;cursor:not-allowed;pointer-events:none}
+.side-nav.prev{left:24px}.side-nav.next{right:24px}
+.side-nav:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.footer .nav-btn{min-width:54px;min-height:44px;font-size:20px;padding:10px 22px;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:900px){
+  html,body{font-size:17px}
+  .side-nav{width:56px;height:56px;font-size:28px}
+  .side-nav.prev{left:14px}.side-nav.next{right:14px}
+  .spread,.body-slide{padding:30px 38px 56px}
+  .cover h1{font-size:clamp(48px,8vw,108px);line-height:0.96}
+  .body-slide h2{font-size:clamp(32px,5.6vw,76px);line-height:1.02}
+  .cover .sub{font-size:clamp(20px,2.8vw,34px)}
+  .body-slide .body-grid{grid-template-columns:1fr;gap:24px}
+  .body-slide .lede{font-size:clamp(18px,2.6vw,28px);max-width:100%}
+  .body-slide .side .pull{font-size:22px}
+  .close-slide .manifesto{font-size:clamp(34px,5.4vw,68px)}
+  .masthead{padding:8px 22px;font-size:11px} .masthead .brand .b{font-size:18px} .masthead .meta{display:none}
+  .footer{padding:8px 22px;gap:14px} .footer .counter{font-size:18px;min-width:64px}
+  .cards-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  html,body{font-size:16px;line-height:1.45}
+  .side-nav{display:none}
+  .spread,.body-slide{padding:20px 18px 24px}
+  .corner{width:22px;height:22px;border-width:1.5px}
+  .corner.tl,.corner.tr{top:18px} .corner.tl{left:16px} .corner.tr{right:16px}
+  .corner.bl,.corner.br{bottom:32px} .corner.bl{left:16px} .corner.br{right:16px}
+  .cover{justify-content:flex-start;padding-top:6vh}
+  .cover h1{font-size:clamp(36px,11vw,66px);line-height:0.98;margin-bottom:14px}
+  .cover .sub{font-size:clamp(17px,4.8vw,26px)}
+  .cover .meta-row{margin-top:24px;gap:10px;font-size:10px;letter-spacing:0.18em}
+  .body-slide h2{font-size:clamp(24px,6.8vw,46px);line-height:1.04;margin-bottom:14px}
+  .body-slide .eyebrow{font-size:10px}
+  .body-slide .body-grid{gap:18px}
+  .body-slide .lede{font-size:clamp(15px,4vw,21px);padding-left:14px;border-left-width:3px}
+  .body-slide .side{font-size:15px}
+  .body-slide .side .pull{font-size:18px;margin-bottom:12px;padding-bottom:12px}
+  .body-slide .audio-hint{display:none}
+  .folio{font-size:10px;flex-wrap:wrap;gap:8px}
+  .close-slide{padding:30px 22px}
+  .close-slide .manifesto{font-size:clamp(26px,7.2vw,42px);line-height:1.12}
+  .close-slide .tag{margin-top:28px;font-size:10px}
+  .masthead{padding:8px 14px;font-size:10px} .masthead .brand .b{font-size:16px} .masthead .brand span:not(.b){display:none}
+  .footer{padding:8px 12px;gap:8px;font-size:11px} .footer .nav-btn{min-width:46px;min-height:42px;font-size:18px;padding:8px 14px}
+  .footer .counter{font-size:15px;min-width:50px} .footer .scrubber{display:none}
+  .now-playing{bottom:74px;left:10px;font-size:10px;padding:6px 10px;max-width:70%}
+  .cards-3{grid-template-columns:1fr}
+}
+
+  /* Q&A grid */
+  .qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;flex:1;align-content:start;max-width:1500px}
+  .qa-row{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+  .qa-q{font-family:"DM Mono";font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent,var(--red))}
+  .qa-a{font-family:"Fraunces";font-style:italic;font-variation-settings:"opsz" 36,"wght" 420;font-size:18px;line-height:1.34;color:var(--ink)}
+  @media (max-width:900px){.qa-grid{grid-template-columns:1fr;gap:6px 0}.qa-row{padding:10px 0}}
+  /* Master matrix */
+  .matrix-wrap{flex:1;overflow:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-soft)}
+  .matrix{width:100%;border-collapse:collapse;font-family:"Newsreader";font-size:14px}
+  .matrix thead th{background:var(--ink);color:var(--paper);font-family:"DM Mono";font-size:11px;letter-spacing:0.18em;text-transform:uppercase;text-align:left;padding:9px 12px;position:sticky;top:0}
+  .matrix tbody td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  .matrix .m-id{font-family:"DM Mono";font-weight:700;color:var(--accent,var(--red));white-space:nowrap}
+  .matrix .m-lvl{font-family:"DM Mono";font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+  .matrix .m-claim{font-style:italic}
+  .matrix .m-status{font-family:"DM Mono";font-size:11px;letter-spacing:0.18em;font-weight:700;text-transform:uppercase;white-space:nowrap}
+  .matrix .m-done{color:#0a7d2c}
+  .matrix .m-active{color:var(--mustard)}
+  .matrix .m-scoped{color:var(--cobalt)}
+  .matrix .m-evi{font-size:13px;color:var(--ink-soft)}
+  .matrix .m-next{font-family:"DM Mono";font-size:11px;letter-spacing:0.12em;color:var(--ink)}
+  @media (max-width:900px){.matrix{font-size:12px}.matrix tbody td{padding:8px 10px}.matrix .m-evi{display:none}}
+  @media (max-width:600px){.matrix .m-lvl{display:none}}
+  /* Pipeline-flow nodes (timeline variant) */
+  .pipe-node .pn-date{font-family:"DM Mono";font-size:10px;letter-spacing:0.18em;color:var(--accent,var(--red));margin-bottom:4px}
+  .pipe-node .pn-label{font-family:"DM Mono";font-size:12px;letter-spacing:0.14em;font-weight:700}
+  .pipe-node.dossier .pn-date{color:var(--ink)}
+
+</style>
+</head>
+<body>
+<div class="deck">
+  <header class="masthead">
+    <div class="brand">
+      <span class="b">BiRAGAS<span class="dot">.</span></span>
+      <span>HOW WE ARE VALIDATED · v2</span>
+    </div>
+    <div class="meta">MMXXVI · 51 SLIDES · AYASS BIOSCIENCE</div>
+    <div class="controls">
+      <button class="btn" id="audio-btn" aria-pressed="false"><span class="dot"></span>AUDIO · OFF</button>
+      <button class="btn" id="auto-btn" aria-pressed="false"><span class="dot"></span>AUTO · OFF</button>
+      <button class="btn" id="fs-btn">⛶ FULLSCREEN</button>
+    </div>
+  </header>
+  <div class="stage">
+<section class="slide active" data-audio="audio/slide_01.mp3" data-label="How BiRAGAS is Validated">
+  <div class="spread cover">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="eyebrow">Ayass BioScience · BiRAGAS Platform · MMXXVI</div>
+    <h1>How BiRAGAS is<br><span class="splash">Validated.</span></h1>
+    <div class="sub"><span class="acc">Nine</span> validation levels. <span class="acc">Twenty-six</span> tracked claims. <span class="acc">Five</span> canonical methods. The defensive brief.</div>
+    <div class="meta-row"><span class="pill red">EVIDENCE PLATFORM</span><span class="pill">9 LEVELS · 26 CLAIMS · 12 DELIVERABLES</span><span class="pill red">MMXXVI · v2</span></div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_02.mp3" data-label="The validation manifesto">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 02 · FRONT MATTER · BIRAGAS</div>
+      <div><span class="pill accent">MANIFESTO</span></div>
+    </div>
+    <div class="eyebrow">— The manifesto —</div>
+    <h2>Validation is not a <span class="splash">claim</span>. It is a public <em>commitment</em>.</h2>
+    <div class="body-grid">
+      <div class="lede">A platform that does causal inference must accept that it will be wrong, in public, when prediction meets reality. Every claim BiRAGAS makes is structured to be falsifiable.</div>
+      <div class="side"><div class="pull">Every level of validation is a different attack vector. Nine concurrent claims. Nine concurrent answers.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_03.mp3" data-label="Three questions every audience asks">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 03 · FRONT MATTER · BIRAGAS</div>
+      <div><span class="pill accent">EXECUTIVE SUMMARY</span></div>
+    </div>
+    <div class="eyebrow">— Executive summary —</div>
+    <h2>Three questions, three <span class="splash">answers.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Is the <em>math</em> right? Is the <em>code</em> correct? Is the <em>posture</em> credible? Every scientist and every investor asks all three.</div>
+      <div class="side"><div class="pull">Yes. Yes. Yes. — and the evidence is in the architecture, not the slide.</div></div>
+    </div>
+    <div class="footnote">§1 EXECUTIVE SUMMARY · §3 METHOD · §4 SOFTWARE · §6 REGULATORY · §9 CONFIDENTIAL-AI</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_04.mp3" data-label="Nine validation levels">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 04 · FRONT MATTER · BIRAGAS</div>
+      <div><span class="pill accent">THE FRAMEWORK</span></div>
+    </div>
+    <div class="eyebrow">— Nine concurrent claims —</div>
+    <h2><em>Nine</em> validation <span class="splash">levels.</span></h2>
+    <div class="cards-3"><div class="card">
+        <div class="num">01</div>
+        <div class="card-label">METHOD</div>
+        <div class="card-desc">Canonical causal-inference math · 5 pillars</div>
+      </div><div class="card">
+        <div class="num">02</div>
+        <div class="card-label">SOFTWARE</div>
+        <div class="card-desc">Unit tests · integration · benchmarks · CI</div>
+      </div><div class="card">
+        <div class="num">03</div>
+        <div class="card-label">STATISTICAL</div>
+        <div class="card-desc">Calibration · uncertainty · FDR · sensitivity</div>
+      </div><div class="card">
+        <div class="num">04</div>
+        <div class="card-label">REGULATORY</div>
+        <div class="card-desc">FDA BQP · 21 CFR 809.40 · Breakthrough</div>
+      </div><div class="card">
+        <div class="num">05</div>
+        <div class="card-label">INDUSTRY</div>
+        <div class="card-desc">Head-to-head benchmarks · pharma pilots</div>
+      </div><div class="card">
+        <div class="num">06</div>
+        <div class="card-label">REPRODUCIBILITY</div>
+        <div class="card-desc">Sigstore · SLSA L3+ · Git-SHA · TEE attestation</div>
+      </div><div class="card">
+        <div class="num">07</div>
+        <div class="card-label">CONFIDENTIAL-AI</div>
+        <div class="card-desc">Silo · CMEK · TEE · 8 frameworks</div>
+      </div><div class="card">
+        <div class="num">08</div>
+        <div class="card-label">CLINICAL</div>
+        <div class="card-desc">Pre-registered cohorts · ClinicalTrials.gov</div>
+      </div><div class="card">
+        <div class="num">09</div>
+        <div class="card-label">PROCESS</div>
+        <div class="card-desc">Two-reviewer code · biostat sign-off</div>
+      </div></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_05.mp3" data-label="Two audiences, two attack vectors">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 05 · FRONT MATTER · BIRAGAS</div>
+      <div><span class="pill accent">AUDIENCES</span></div>
+    </div>
+    <div class="eyebrow">— Scientists + investors —</div>
+    <h2>Two audiences. <em>One</em> defensive <span class="splash">brief.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Scientists will probe the <em>formal causal-inference math</em>. Investors will probe <em>commercial defensibility</em>. Each gets the hard version of the question, every time.</div>
+      <div class="side"><div class="pull">The numbers, the citations, and the dates are identical across audiences. Only the framing differs.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_06.mp3" data-label="Chapter 01 · Method Validation">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 06 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 01</span></div>
+    </div>
+    <div class="eyebrow">— Chapter One · the math —</div>
+    <h2>Method <span class="splash">validation.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">BiRAGAS does not invent new statistics. The five canonical methods have been peer-reviewed and battle-tested for decades. The math is settled. The <em>operationalization</em> is the work.</div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_07.mp3" data-label="The math is settled">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 07 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">THE THESIS</span></div>
+    </div>
+    <div class="eyebrow">— The math —</div>
+    <h2>The math is <span class="splash">settled.</span></h2>
+    <div class="body-grid">
+      <div class="lede">PC. Granger. Mendelian randomization. do-calculus. Bradford Hill. Every sophisticated causal-inference reviewer recognizes every name. They are the <em>canon</em>.</div>
+      <div class="side"><div class="pull">They appear in Pearl. They appear in Hernán &amp; Robins. They appear in Spirtes/Glymour/Scheines. Independent peer review has settled the question.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_08.mp3" data-label="Five canonical pillars">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 08 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">THE PILLARS</span></div>
+    </div>
+    <div class="eyebrow">— Five canonical methods —</div>
+    <h2><em>Five</em> canonical <span class="splash">pillars.</span></h2>
+    <div class="cards-3"><div class="card">
+        <div class="num">I</div>
+        <div class="card-label">PC ALGORITHM</div>
+        <div class="card-desc">Structure discovery · Spirtes &amp; Glymour · 1991/2000</div>
+      </div><div class="card">
+        <div class="num">II</div>
+        <div class="card-label">GRANGER</div>
+        <div class="card-desc">Temporal inference · 1969 · Nobel 2003</div>
+      </div><div class="card">
+        <div class="num">III</div>
+        <div class="card-label">MENDELIAN RANDOMIZATION</div>
+        <div class="card-desc">Genetic instruments · Davey Smith &amp; Ebrahim · 2003</div>
+      </div><div class="card">
+        <div class="num">IV</div>
+        <div class="card-label">DO-CALCULUS</div>
+        <div class="card-desc">Interventional probability · Pearl · 1995 · Turing 2011</div>
+      </div><div class="card">
+        <div class="num">V</div>
+        <div class="card-label">BRADFORD HILL</div>
+        <div class="card-desc">Causal criteria · Bradford Hill · 1965</div>
+      </div></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_09.mp3" data-label="PC Algorithm">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 09 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">PILLAR · 01</span></div>
+    </div>
+    <div class="eyebrow">— Constraint-based causal discovery —</div>
+    <h2>PC <span class="splash">Algorithm.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>Spirtes</em>, <em>Glymour</em>, and <em>Scheines</em>. Causation, Prediction, and Search. MIT Press. The canonical reference for constraint-based causal structure discovery from observational data.</div>
+      <div class="side"><div class="pull">Thirty years of peer-review. Implemented in every serious causal-inference toolkit. The skeleton of the BiRAGAS DAG.</div></div>
+    </div>
+    <div class="footnote">CITATION · Spirtes, Glymour, Scheines (2000) · Causation, Prediction, and Search · MIT Press</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_10.mp3" data-label="Granger Causality">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 10 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">PILLAR · 02</span></div>
+    </div>
+    <div class="eyebrow">— Temporal precedence —</div>
+    <h2>Granger <span class="splash">causality.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>Clive Granger</em>, 1969. Econometrica. <em>~50,000 citations</em>. Nobel Prize 2003. The foundation of every temporal causal inference in econometrics and time-course biology.</div>
+      <div class="side"><div class="pull">The cause must precede the effect. The test is whether past values of X improve prediction of Y beyond past values of Y alone.</div></div>
+    </div>
+    <div class="footnote">CITATION · Granger (1969) · Investigating Causal Relations by Econometric Models · Econometrica · Nobel 2003</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_11.mp3" data-label="Mendelian Randomization">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 11 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">PILLAR · 03</span></div>
+    </div>
+    <div class="eyebrow">— Nature&#x27;s randomised trial —</div>
+    <h2>Mendelian <span class="splash">Randomization.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>Davey Smith</em> and <em>Ebrahim</em>, 2003, Int J Epidemiol. The founding paper. Genetic variants as instruments — nature&#x27;s randomised assignment, freed of confounding and reverse causation.</div>
+      <div class="side"><div class="pull"><em>MR-Egger</em>. <em>IVW</em>. <em>MR-PRESSO</em>. Three independent estimators that triangulate pleiotropy.</div></div>
+    </div>
+    <div class="footnote">CITATION · Davey Smith &amp; Ebrahim (2003) · Mendelian randomization · Int J Epidemiol</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_12.mp3" data-label="do-Calculus">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 12 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">PILLAR · 04</span></div>
+    </div>
+    <div class="eyebrow">— Interventional probability —</div>
+    <h2><em>do</em>-<span class="splash">Calculus.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>Judea Pearl</em>, 1995, Biometrika. The mathematics of intervention, not just association. The framework for which <em>Pearl</em> won the 2011 Turing Award.</div>
+      <div class="side"><div class="pull">P(Y | do(X)) — the answer to the only question pharma actually needs answered. If I perturb this gene, will the disease change?</div></div>
+    </div>
+    <div class="footnote">CITATION · Pearl (1995) · Causal diagrams for empirical research · Biometrika · Turing 2011</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_13.mp3" data-label="Bradford Hill Criteria">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 13 · CHAPTER 01 · BIRAGAS</div>
+      <div><span class="pill accent">PILLAR · 05</span></div>
+    </div>
+    <div class="eyebrow">— Nine criteria, sixty years on —</div>
+    <h2>Bradford <span class="splash">Hill.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>Sir Austin Bradford Hill</em>, 1965, Proc R Soc Med. Nine causal criteria — strength, consistency, specificity, temporality, gradient, plausibility, coherence, experiment, analogy. The foundation of modern epidemiology.</div>
+      <div class="side"><div class="pull">BiRAGAS scores all nine. The composite score feeds the final <em>CCS</em>.</div></div>
+    </div>
+    <div class="footnote">CITATION · Bradford Hill (1965) · The Environment and Disease: Association or Causation? · Proc R Soc Med</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_14.mp3" data-label="Chapter 02 · Software Validation">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 14 · CHAPTER 02 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 02</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Two · the code —</div>
+    <h2>Software <span class="splash">validation.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">Canonical math is necessary but not sufficient. The implementation has to be correct. Software validation answers <em>does the code do what the textbook says?</em></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_15.mp3" data-label="Unit tests · ≥80% line coverage">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 15 · CHAPTER 02 · BIRAGAS</div>
+      <div><span class="pill accent">LAYER · 01</span></div>
+    </div>
+    <div class="eyebrow">— Unit tests —</div>
+    <h2><em>≥80%</em> line <span class="splash">coverage.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Every algorithm in the 5-stage pipeline has unit tests. <em>Synthetic ground truth</em>. <em>Edge cases</em>. <em>Boundary conditions</em>. Missing data. Near-singular matrices. Zero-variance features. Ill-conditioned instruments.</div>
+      <div class="side"><div class="pull">If a function cannot be tested in isolation, it is rewritten until it can.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_16.mp3" data-label="Integration tests · WF-1..7">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 16 · CHAPTER 02 · BIRAGAS</div>
+      <div><span class="pill accent">LAYER · 02</span></div>
+    </div>
+    <div class="eyebrow">— End-to-end workflows —</div>
+    <h2>End-to-end <em>WF-1..7</em> <span class="splash">workflows.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Every release exercises all seven canonical workflows end-to-end on reference datasets where ground truth is known. <em>CCS</em> scores, <em>PSI</em> values, and rank-ordering of candidate targets are checked.</div>
+      <div class="side"><div class="pull">Drift detection on every release. Any divergence from the locked baseline blocks the merge.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_17.mp3" data-label="Benchmark suites · 8 public references">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 17 · CHAPTER 02 · BIRAGAS</div>
+      <div><span class="pill accent">LAYER · 03</span></div>
+    </div>
+    <div class="eyebrow">— Benchmark suites —</div>
+    <h2>Eight public <em>reference</em> <span class="splash">benchmarks.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>ENCODE</em>. <em>GTEx</em>. <em>eQTLGen</em>. <em>Open Targets</em>. <em>DisGeNET</em>. <em>LINCS</em>. <em>DepMap</em>. <em>ClinVar</em>. Every release reproduces the published associations within accepted tolerance.</div>
+      <div class="side"><div class="pull">Eight datasets. Eight independent published ground truths. Numbers visible to any auditor.</div></div>
+    </div>
+    <div class="footnote">§4 · LAYER 03 · CANONICAL BENCHMARK BATTERY</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_18.mp3" data-label="CI · drift detection · code review">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 18 · CHAPTER 02 · BIRAGAS</div>
+      <div><span class="pill accent">LAYERS · 04+05</span></div>
+    </div>
+    <div class="eyebrow">— CI and governance —</div>
+    <h2><em>Two reviewers</em>. <em>Failing tests</em> block <span class="splash">merge.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Continuous integration on every commit. Failing tests block merge. Statistical regression alarms fire when a metric moves more than one standard deviation from baseline.</div>
+      <div class="side"><div class="pull">Two-reviewer policy on every pull request. Inference-layer changes additionally require sign-off from the biostatistics advisor.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_19.mp3" data-label="Chapter 03 · Statistical Validation">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 19 · CHAPTER 03 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 03</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Three · honesty —</div>
+    <h2>Statistical <span class="splash">validation.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">Does the math run is not enough. The output has to be calibrated, the uncertainty has to be honest, and the false-discovery rate has to be controlled. <em>Are the numbers honest?</em></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_20.mp3" data-label="CCS calibration · ECE · Brier · reliability">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 20 · CHAPTER 03 · BIRAGAS</div>
+      <div><span class="pill accent">CALIBRATION</span></div>
+    </div>
+    <div class="eyebrow">— Causal Confidence Score —</div>
+    <h2>A <em>CCS of 0.85</em> means a <em>0.85 posterior</em><span class="splash">.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>Expected Calibration Error</em>. <em>Brier score</em>. <em>Reliability diagrams</em>. Tested against ClinVar pathogenic-vs-benign variants and DrugBank drug-target associations. <em>Isotonic recalibration</em> when ECE exceeds threshold.</div>
+      <div class="side"><div class="pull">A calibrated score is a contract. A CCS of 0.85 actually means an 85% posterior probability across all release versions.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_21.mp3" data-label="Uncertainty · bootstrap · multi-model">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 21 · CHAPTER 03 · BIRAGAS</div>
+      <div><span class="pill accent">UNCERTAINTY</span></div>
+    </div>
+    <div class="eyebrow">— Three sources, three trackers —</div>
+    <h2>Uncertainty has <em>three</em> <span class="splash">sources.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>Sampling noise</em> · bootstrap resampling, B≥1000. <em>Structural uncertainty</em> · multi-model ensemble of PC, GES, and LiNGAM variants. <em>Instrument validity</em> · MR-Egger intercept and Q-statistic.</div>
+      <div class="side"><div class="pull">Every CCS output carries an honest interval. Nothing is reported as a single point.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_22.mp3" data-label="Multiple-testing · BH · Storey q-value">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 22 · CHAPTER 03 · BIRAGAS</div>
+      <div><span class="pill accent">FDR</span></div>
+    </div>
+    <div class="eyebrow">— Multiple-testing correction —</div>
+    <h2><em>BH</em> by default. <em>Storey</em> when <span class="splash">applicable.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Every CCS output across a candidate target list carries an FDR-adjusted q-value alongside the raw probability. <em>Benjamini-Hochberg</em> is the default. <em>Storey q-value</em> applied when the assumption holds.</div>
+      <div class="side"><div class="pull">FDR control is non-negotiable for any platform claiming reproducible discovery.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_23.mp3" data-label="Sensitivity · E-value · Rosenbaum bounds">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 23 · CHAPTER 03 · BIRAGAS</div>
+      <div><span class="pill accent">SENSITIVITY</span></div>
+    </div>
+    <div class="eyebrow">— Unmeasured confounding —</div>
+    <h2><em>E-value</em>. <em>Rosenbaum</em> <span class="splash">bounds.</span></h2>
+    <div class="body-grid">
+      <div class="lede">How strong would an unmeasured confounder have to be to explain away the observed effect? <em>VanderWeele &amp; Ding 2017</em> E-value answers it for every result. <em>Rosenbaum bounds</em> complement.</div>
+      <div class="side"><div class="pull">Sensitivity analysis is reported by default — not hidden in supplementary materials.</div></div>
+    </div>
+    <div class="footnote">CITATION · VanderWeele &amp; Ding (2017) · Sensitivity Analysis in Observational Research · Ann Intern Med</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_24.mp3" data-label="Chapter 04 · Regulatory Validation">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 24 · CHAPTER 04 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 04</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Four · the regulator —</div>
+    <h2>Regulatory <span class="splash">validation.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">FDA validation is the strongest possible third-party validation any platform can earn. BiRAGAS is actively engaged on <em>three regulatory tracks simultaneously</em>.</div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_25.mp3" data-label="Three parallel FDA tracks">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 25 · CHAPTER 04 · BIRAGAS</div>
+      <div><span class="pill accent">THREE TRACKS</span></div>
+    </div>
+    <div class="eyebrow">— Three FDA pathways —</div>
+    <h2><em>Three</em> tracks in <span class="splash">parallel.</span></h2>
+    <div class="cards-3"><div class="card">
+        <div class="num">I</div>
+        <div class="card-label">FDA BQP</div>
+        <div class="card-desc">Biomarker Qualification Program · mechanistic-evidence framework · pre-submission active</div>
+      </div><div class="card">
+        <div class="num">II</div>
+        <div class="card-label">CDx · 21 CFR §809.40</div>
+        <div class="card-desc">Companion diagnostic co-approval · IVD partner · 3-7% net royalty · 12-15 yr patent life</div>
+      </div><div class="card">
+        <div class="num">III</div>
+        <div class="card-label">BREAKTHROUGH DEVICE</div>
+        <div class="card-desc">Designation for accelerated review on top-impact candidates</div>
+      </div></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_26.mp3" data-label="FDA BQP · mechanistic evidence wedge">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 26 · CHAPTER 04 · BIRAGAS</div>
+      <div><span class="pill accent">TRACK · 01</span></div>
+    </div>
+    <div class="eyebrow">— FDA Biomarker Qualification —</div>
+    <h2>The <em>BQP</em> <span class="splash">wedge.</span></h2>
+    <div class="body-grid">
+      <div class="lede">BQP is FDA&#x27;s mechanistic-evidence framework for qualifying biomarkers across drug development. A successful qualification is <em>precedent-setting</em> — usable by multiple sponsors without re-qualifying each time.</div>
+      <div class="side"><div class="pull">Active pre-submission discussions. <em>FSGS</em> and <em>IgA nephropathy</em> are the beachhead indications.</div></div>
+    </div>
+    <div class="footnote">COMMITTED · Pre-submission package · Q1 2027 · §6 · §12</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_27.mp3" data-label="CDx · 21 CFR §809.40 · Stream V">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 27 · CHAPTER 04 · BIRAGAS</div>
+      <div><span class="pill accent">TRACK · 02</span></div>
+    </div>
+    <div class="eyebrow">— Companion diagnostic co-approval —</div>
+    <h2><em>21 CFR §809.40</em> · the <span class="splash">royalty.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Stream V revenue depends on co-approval of companion diagnostics with their paired therapeutics. BiRAGAS provides the biomarker IP. An <em>IVD partner</em> — Foundation Medicine, Guardant, Myriad, Tempus, Caris — commercializes the test.</div>
+      <div class="side"><div class="pull"><em>3-7%</em> net royalty for <em>12-15 yr</em> patent life per CDx. First three turn-on 2028. <em>12+ by 2035</em>.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_28.mp3" data-label="Breakthrough Device · accelerated review">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 28 · CHAPTER 04 · BIRAGAS</div>
+      <div><span class="pill accent">TRACK · 03</span></div>
+    </div>
+    <div class="eyebrow">— Breakthrough Device Designation —</div>
+    <h2>Accelerated <span class="splash">review.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Breakthrough Device Designation accelerates review timelines and unlocks more agency interaction. BiRAGAS is evaluating which candidates have the strongest case based on <em>clinical-utility evidence</em> and <em>unmet-need framing</em>.</div>
+      <div class="side"><div class="pull">First Breakthrough submission targeted 2027.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_29.mp3" data-label="21 CFR Part 11 · operational today">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 29 · CHAPTER 04 · BIRAGAS</div>
+      <div><span class="pill accent">PART 11</span></div>
+    </div>
+    <div class="eyebrow">— 21 CFR Part 11 · operational —</div>
+    <h2>Part 11 · <em>operational</em> <span class="splash">today.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Electronic records and electronic signatures, operational on top of the Confidential AI architecture. <em>Silo + CMEK + TEE</em>. Immutable audit log. <em>S3 Object Lock immutability</em> on every artifact.</div>
+      <div class="side"><div class="pull">Auditors can verify, not just trust.</div></div>
+    </div>
+    <div class="footnote">§6 · STATUS · DONE · OPERATIONAL TODAY</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_30.mp3" data-label="Chapter 05 · Industry Validation">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 30 · CHAPTER 05 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 05</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Five · the head-to-head —</div>
+    <h2>Industry <span class="splash">validation.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">The most defensible industry-grade validation is a <em>head-to-head benchmark</em> against named competitors on a shared dataset with shared metrics. Two are scoped and ready.</div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_31.mp3" data-label="Causaly head-to-head · RA workflow">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 31 · CHAPTER 05 · BIRAGAS</div>
+      <div><span class="pill accent">BENCHMARK · 01</span></div>
+    </div>
+    <div class="eyebrow">— Causaly head-to-head —</div>
+    <h2>Causaly <em>vs</em> BiRAGAS · the <em>RA</em> <span class="splash">benchmark.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Causaly&#x27;s flagship Rheumatoid Arthritis workflow identified <em>ERBB3</em> via literature relation extraction. BiRAGAS takes the same RA cohort, runs the 5-stage causal pipeline, and produces a CCS-scored target list.</div>
+      <div class="side"><div class="pull">The comparison metric is <em>downstream true-positive rate</em>. Feasible in 2–3 months of focused work.</div></div>
+    </div>
+    <div class="footnote">COMMITTED · Q1 2027 · benchmark complete · public whitepaper</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_32.mp3" data-label="Edison Kosmos · complementary not competing">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 32 · CHAPTER 05 · BIRAGAS</div>
+      <div><span class="pill accent">BENCHMARK · 02</span></div>
+    </div>
+    <div class="eyebrow">— Edison Kosmos —</div>
+    <h2>Edison Kosmos · <em>orchestrate</em> + <span class="splash">validate.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Kosmos runs literature and hypothesis-generation passes where it excels. BiRAGAS runs the CCS validation pass on the candidates Kosmos surfaces. The combined output is benchmarked against either platform alone.</div>
+      <div class="side"><div class="pull">Different layers. Different math. Partnership outreach drafted.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_33.mp3" data-label="First pharma anchor · 90-day no-fee">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 33 · CHAPTER 05 · BIRAGAS</div>
+      <div><span class="pill accent">PILOT</span></div>
+    </div>
+    <div class="eyebrow">— Anchor customer · 90 days —</div>
+    <h2><em>90-day</em> no-fee <span class="splash">pilot.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Top-3 named pharma anchor candidates being engaged. The pilot delivers a co-authored case study within 90 days — the strongest single industry validation any platform can publish.</div>
+      <div class="side"><div class="pull">First pilot opens <em>Q4 2026</em>. First conversion to paid contract by <em>Q3 2027</em>.</div></div>
+    </div>
+    <div class="footnote">COMMITTED · §7 · §11 · §12 · ROADMAP</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_34.mp3" data-label="Chapter 06 · Reproducibility">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 34 · CHAPTER 06 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 06</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Six · the cryptography —</div>
+    <h2>Reproducibility &amp; <span class="splash">provenance.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">A validation claim that cannot be reproduced is not a validation claim. BiRAGAS&#x27;s reproducibility infrastructure provides <em>cryptographic attestation</em> that any historical inference can be replayed today.</div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_35.mp3" data-label="Sigstore + SLSA L3+ signed releases">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 35 · CHAPTER 06 · BIRAGAS</div>
+      <div><span class="pill accent">SIGSTORE</span></div>
+    </div>
+    <div class="eyebrow">— Supply-chain provenance —</div>
+    <h2><em>Sigstore</em> · <em>SLSA L3+</em><span class="splash">.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Every BiRAGAS code release is cryptographically signed via <em>Sigstore</em> and attested under <em>Supply-chain Levels for Software Artifacts</em> Level 3+. The signature anchors the container image SHA-256 hash.</div>
+      <div class="side"><div class="pull">The same provenance standard used by <em>Kubernetes</em>, <em>npm</em>, <em>PyPI</em>, and Google&#x27;s internal supply chain.</div></div>
+    </div>
+    <div class="footnote">sigstore.dev · slsa.dev · Level 3+ attestation</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_36.mp3" data-label="Git-SHA pinning · per-run audit trail">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 36 · CHAPTER 06 · BIRAGAS</div>
+      <div><span class="pill accent">GIT-SHA</span></div>
+    </div>
+    <div class="eyebrow">— Replay-from-SHA —</div>
+    <h2>Replay-from-<em>SHA</em><span class="splash">.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Every workflow run records the exact Git SHA of the BiRAGAS code that executed it, plus the SHA of every input dataset, plus the version of every model weight.</div>
+      <div class="side"><div class="pull">The audit log is immutable — <em>Object Lock</em> — and customer-readable. Replay is operationally supported.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_37.mp3" data-label="TEE attestation · cryptographic code identity">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 37 · CHAPTER 06 · BIRAGAS</div>
+      <div><span class="pill accent">TEE ATTESTATION</span></div>
+    </div>
+    <div class="eyebrow">— The cryptographic lock —</div>
+    <h2>TEE <em>remote attestation</em><span class="splash">.</span></h2>
+    <div class="body-grid">
+      <div class="lede">The customer&#x27;s KMS refuses to release the data-encryption key unless the TEE produces a <em>signed attestation report</em> whose code-hash matches a measurement the customer pre-approved.</div>
+      <div class="side"><div class="pull">Cryptographic proof — not procedural promise — that the exact published, signed code is what ran on the customer&#x27;s data.</div></div>
+    </div>
+    <div class="footnote">§8 · CONFIDENTIAL-AI · TEE + KMS · STATUS · DONE</div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_38.mp3" data-label="Chapter 07 · Confidential AI Audit">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 38 · CHAPTER 07 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 07</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Seven · the audit surface —</div>
+    <h2>Confidential AI <span class="splash">validation.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">The Silo + CMEK + TEE architecture is itself a validation surface. It is auditable, third-party-verifiable, and standards-compliant — <em>operational today</em>, not future build.</div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_39.mp3" data-label="Six surfaces, all auditable">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 39 · CHAPTER 07 · BIRAGAS</div>
+      <div><span class="pill accent">SIX SURFACES</span></div>
+    </div>
+    <div class="eyebrow">— Auditable architecture —</div>
+    <h2><em>Six</em> auditable <span class="splash">surfaces.</span></h2>
+    <div class="cards-3"><div class="card">
+        <div class="num">01</div>
+        <div class="card-label">KMS POLICIES</div>
+        <div class="card-desc">Customer audits their own grant to BiRAGAS at any moment</div>
+      </div><div class="card">
+        <div class="num">02</div>
+        <div class="card-label">TEE ATTESTATION</div>
+        <div class="card-desc">Customer cryptographically verifies code identity</div>
+      </div><div class="card">
+        <div class="num">03</div>
+        <div class="card-label">CLOUDTRAIL LOG</div>
+        <div class="card-desc">Every access logged · real-time-forwarded to customer SIEM</div>
+      </div><div class="card">
+        <div class="num">04</div>
+        <div class="card-label">SIGSTORE + SLSA</div>
+        <div class="card-desc">Supply-chain provenance verifiable by any third party</div>
+      </div><div class="card">
+        <div class="num">05</div>
+        <div class="card-label">VPC + IAM</div>
+        <div class="card-desc">Every cross-tenant boundary inspectable</div>
+      </div><div class="card">
+        <div class="num">06</div>
+        <div class="card-label">ROW-LEVEL SECURITY</div>
+        <div class="card-desc">RLS policies visible in database schema</div>
+      </div></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_40.mp3" data-label="Eight frameworks · one topology">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 40 · CHAPTER 07 · BIRAGAS</div>
+      <div><span class="pill accent">EIGHT FRAMEWORKS</span></div>
+    </div>
+    <div class="eyebrow">— Compliance coverage —</div>
+    <h2><em>Eight</em> frameworks · <em>one</em> <span class="splash">topology.</span></h2>
+    <div class="cards-3"><div class="card">
+        <div class="num">01</div>
+        <div class="card-label">HIPAA</div>
+        <div class="card-desc">BAA template · TEE + CMEK + access audit operational</div>
+      </div><div class="card">
+        <div class="num">02</div>
+        <div class="card-label">SOC 2 TYPE II</div>
+        <div class="card-desc">Audit calendar Q4 2026 · architecture passes</div>
+      </div><div class="card">
+        <div class="num">03</div>
+        <div class="card-label">GDPR</div>
+        <div class="card-desc">DPA · EU residency · right-to-erasure via CMK revocation</div>
+      </div><div class="card">
+        <div class="num">04</div>
+        <div class="card-label">21 CFR PART 11</div>
+        <div class="card-desc">Object Lock · e-signatures · audit trail · DONE</div>
+      </div><div class="card">
+        <div class="num">05</div>
+        <div class="card-label">NIST SP 800-53</div>
+        <div class="card-desc">FedRAMP Moderate baseline aligned · 2027 audit</div>
+      </div><div class="card">
+        <div class="num">06</div>
+        <div class="card-label">EU SCHRÉMS II</div>
+        <div class="card-desc">SCC + TEE + CMEK satisfy supplementary measures</div>
+      </div><div class="card">
+        <div class="num">07</div>
+        <div class="card-label">ISO 27001/27018/27701</div>
+        <div class="card-desc">Audit calendar 2027</div>
+      </div><div class="card">
+        <div class="num">08</div>
+        <div class="card-label">HITRUST CSF</div>
+        <div class="card-desc">Heavy lift · accelerates pharma procurement</div>
+      </div></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_41.mp3" data-label="CMEK kill-switch · GDPR at the crypto layer">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 41 · CHAPTER 07 · BIRAGAS</div>
+      <div><span class="pill accent">CMEK KILL-SWITCH</span></div>
+    </div>
+    <div class="eyebrow">— Cryptographic deletion —</div>
+    <h2><em>Cryptographic</em> <span class="splash">deletion.</span></h2>
+    <div class="body-grid">
+      <div class="lede">The customer holds the master key. They revoke the grant. Every byte of their data becomes <em>unreadable forever</em>, in one operation. The crypto enforces the policy.</div>
+      <div class="side"><div class="pull">GDPR right-to-erasure satisfied at the <em>cryptographic layer</em>, not the policy layer.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_42.mp3" data-label="Chapter 08 · Hard Questions Answered">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 42 · CHAPTER 08 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 08</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Eight · defense —</div>
+    <h2>How to <em>defend</em> <span class="splash">BiRAGAS.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">Prepared-response briefs for the hardest version of every question we have heard or anticipate. <em>Scientists.</em> <em>Investors.</em> Two columns. Same numbers.</div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_43.mp3" data-label="Scientist questions">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 43 · CHAPTER 08 · BIRAGAS</div>
+      <div><span class="pill accent">SCIENTIST Q&amp;amp;A</span></div>
+    </div>
+    <div class="eyebrow">— Hard questions · scientists —</div>
+    <h2><em>Scientist</em> <span class="splash">questions.</span></h2>
+    <div class="qa-grid"><div class="qa-row">
+        <div class="qa-q">Calibration?</div>
+        <div class="qa-a">Held-out ECE + Brier + reliability diagrams · isotonic recalibration · per release.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">FDR?</div>
+        <div class="qa-a">Benjamini-Hochberg default · Storey q-value when applicable · non-negotiable.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Peer-reviewed paper?</div>
+        <div class="qa-a">Drafting · Nature Methods / Cell Systems target · Q3 2026 submission.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Confounding?</div>
+        <div class="qa-a">MR with eQTL instruments + do-calculus + E-value + Rosenbaum bounds.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Reproducibility?</div>
+        <div class="qa-a">Git-SHA pin + Sigstore + SLSA L3+ + TEE attestation + open repro kit.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Hallucinations?</div>
+        <div class="qa-a">7-category Hallucination Shield + multi-evidence gating + TEE-attested.</div>
+      </div></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_44.mp3" data-label="Investor questions">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 44 · CHAPTER 08 · BIRAGAS</div>
+      <div><span class="pill accent">INVESTOR Q&amp;amp;A</span></div>
+    </div>
+    <div class="eyebrow">— Hard questions · investors —</div>
+    <h2><em>Investor</em> <span class="splash">questions.</span></h2>
+    <div class="qa-grid"><div class="qa-row">
+        <div class="qa-q">How do you know this works?</div>
+        <div class="qa-a">Canonical math + reproducibility + first pilot in 90 days · committed.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Why is Causaly not eating you?</div>
+        <div class="qa-a">Different math · 4 of 5 BiRAGAS streams uncontested · regulatory wedge.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Edison Kosmos?</div>
+        <div class="qa-a">Complementary not competitive · partnership outreach drafted.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">FDA path?</div>
+        <div class="qa-a">BQP + 21 CFR §809.40 CDx + Breakthrough · 3 tracks parallel.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Defensibility?</div>
+        <div class="qa-a">18 patent categories · trade-secret database · biomarker layer.</div>
+      </div><div class="qa-row">
+        <div class="qa-q">Revenue model?</div>
+        <div class="qa-a">Five streams — SaaS + Co-Dev + LDT + Wellness + CDx royalty.</div>
+      </div></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_45.mp3" data-label="Causaly comparison · same word, different math">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 45 · CHAPTER 08 · BIRAGAS</div>
+      <div><span class="pill accent">VS CAUSALY</span></div>
+    </div>
+    <div class="eyebrow">— Same word · different math —</div>
+    <h2>Same word. <em>Different</em> <span class="splash">math.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Causaly = causal-<em>language</em> extraction · NLP relation typing on verbs like &quot;causes&quot;, &quot;inhibits&quot;, &quot;regulates&quot;. <em>Zero</em> mention of do-calculus, Mendelian randomization, counterfactual reasoning, or Pearl&#x27;s causal hierarchy in their public documentation.</div>
+      <div class="side"><div class="pull">BiRAGAS = formal <em>causal inference</em>. The 5-pillar mathematical stack. Same word in marketing — radically different mathematical objects.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_46.mp3" data-label="Edison comparison · orchestrate vs validate">
+  <div class="spread body-slide" style="--accent:var(--mustard)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 46 · CHAPTER 08 · BIRAGAS</div>
+      <div><span class="pill accent">VS EDISON</span></div>
+    </div>
+    <div class="eyebrow">— Orchestrator vs validator —</div>
+    <h2><em>Orchestrate</em> + <span class="splash">validate.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Edison Kosmos is an excellent orchestration platform — auditable workflows are coherence, not causal attribution. BiRAGAS validates the candidates Kosmos surfaces with formal causal inference.</div>
+      <div class="side"><div class="pull">Different layers. Partnership outreach drafted. Combined output benchmarks better than either alone.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_47.mp3" data-label="Chapter 09 · The Evidence Matrix">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 47 · CHAPTER 09 · BIRAGAS</div>
+      <div><span class="pill accent">CHAPTER 09</span></div>
+    </div>
+    <div class="eyebrow">— Chapter Nine · the matrix —</div>
+    <h2><em>26 claims.</em> <em>One</em> <span class="splash">matrix.</span></h2>
+    <div class="body-grid single">
+      <div class="lede">Every BiRAGAS validation claim — its level, status, evidence in hand, and next committed milestone — tracked on a single sheet. <em>26 rows.</em> <em>Six columns.</em> Auditable in fifteen minutes.</div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_48.mp3" data-label="Master matrix · 26 claims at a glance">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 48 · CHAPTER 09 · BIRAGAS</div>
+      <div><span class="pill accent">MASTER MATRIX</span></div>
+    </div>
+    <div class="eyebrow">— Evidence matrix · status today —</div>
+    <h2>Master <span class="splash">matrix.</span></h2>
+    <div class="matrix-wrap"><table class="matrix">
+      <thead><tr><th>#</th><th>LEVEL</th><th>CLAIM CLUSTER</th><th>STATUS</th><th>EVIDENCE</th><th>NEXT MILESTONE</th></tr></thead>
+      <tbody><tr>
+        <td class="m-id">01-05</td>
+        <td class="m-lvl">METHOD</td>
+        <td class="m-claim">PC · Granger · MR · do-Calculus · Bradford Hill</td>
+        <td class="m-status m-done">DONE</td>
+        <td class="m-evi">Spirtes 2000 · Granger 1969 (Nobel 2003) · Davey Smith 2003 · Pearl 1995 (Turing 2011) · Bradford Hill 1965</td>
+        <td class="m-next">Methods paper Q3 2026</td>
+      </tr><tr>
+        <td class="m-id">06-10</td>
+        <td class="m-lvl">SOFTWARE</td>
+        <td class="m-claim">Unit · integration · benchmark · CI · review</td>
+        <td class="m-status m-done">DONE</td>
+        <td class="m-evi">≥80% coverage · WF-1..7 · 8 public refs · per-commit CI · 2-reviewer</td>
+        <td class="m-next">Coverage report Q4 2026</td>
+      </tr><tr>
+        <td class="m-id">11-15</td>
+        <td class="m-lvl">STATISTICAL</td>
+        <td class="m-claim">CCS calibration · UQ · FDR · sensitivity · pre-reg</td>
+        <td class="m-status m-done">DONE</td>
+        <td class="m-evi">ECE+Brier · B≥1000 bootstrap · BH+Storey · E-value · ClinicalTrials.gov</td>
+        <td class="m-next">Calibration report Q3 2026</td>
+      </tr><tr>
+        <td class="m-id">16-19</td>
+        <td class="m-lvl">REGULATORY</td>
+        <td class="m-claim">BQP · §809.40 CDx · Breakthrough · Part 11</td>
+        <td class="m-status m-active">ACTIVE</td>
+        <td class="m-evi">Pre-sub discussions · IVD partners · top candidates · Object Lock operational</td>
+        <td class="m-next">Pre-sub package Q1 2027</td>
+      </tr><tr>
+        <td class="m-id">20-23</td>
+        <td class="m-lvl">INDUSTRY</td>
+        <td class="m-claim">Causaly H2H · Kosmos · pharma pilot · whitepaper</td>
+        <td class="m-status m-scoped">SCOPED</td>
+        <td class="m-evi">Benchmark scoped · partnership drafted · top-3 candidates</td>
+        <td class="m-next">First pilot Q4 2026</td>
+      </tr><tr>
+        <td class="m-id">24-26</td>
+        <td class="m-lvl">REPRODUCIBILITY</td>
+        <td class="m-claim">Sigstore+SLSA · Git-SHA · open repro kit</td>
+        <td class="m-status m-done">DONE</td>
+        <td class="m-evi">Provenance pipeline operational · immutable per-run logs</td>
+        <td class="m-next">Public kit Q3 2026</td>
+      </tr></tbody>
+    </table></div>
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_49.mp3" data-label="Quarterly audit-trigger checklist">
+  <div class="spread body-slide" style="--accent:var(--cobalt)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 49 · CHAPTER 09 · BIRAGAS</div>
+      <div><span class="pill accent">AUDIT TRIGGER</span></div>
+    </div>
+    <div class="eyebrow">— Quarterly verification —</div>
+    <h2><em>Five</em> things any investor can audit <span class="splash">quarterly.</span></h2>
+    <div class="body-grid">
+      <div class="lede"><em>One</em> · pilot status with named pharma. <em>Two</em> · methods paper status. <em>Three</em> · FDA BQP submission status. <em>Four</em> · benchmark publication status. <em>Five</em> · compliance audit status.</div>
+      <div class="side"><div class="pull">Every claim has a verifier. Every verifier has a quarterly cadence. No claim hides.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_50.mp3" data-label="Validation is a public commitment">
+  <div class="spread body-slide" style="--accent:var(--red)">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="folio">
+      <div>p. 50 · CLOSING · BIRAGAS</div>
+      <div><span class="pill accent">MANIFESTO</span></div>
+    </div>
+    <div class="eyebrow">— The closing manifesto —</div>
+    <h2>Validation is a public <span class="splash">commitment.</span></h2>
+    <div class="body-grid">
+      <div class="lede">Causation is not statistics with confidence. Causation is a <em>commitment to be wrong publicly</em> when the future contradicts the prediction.</div>
+      <div class="side"><div class="pull">BiRAGAS is built for that commitment — at <em>nine concurrent levels</em>.</div></div>
+    </div>
+    
+    <div class="audio-hint">click headline to replay narration</div>
+  </div>
+</section>
+<section class="slide" data-audio="audio/slide_51.mp3" data-label="BiRAGAS · MMXXVI">
+  <div class="spread close-slide">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="eyebrow">— AYASS BIOSCIENCE · BIRAGAS · MMXXVI —</div>
+    <div class="manifesto">Nine validation levels.</div>
+    <div class="manifesto next">Twenty-six tracked <span class="acc">claims</span><span class="period"></span></div>
+    <div class="tag">Ayass BioScience · MMXXVI · BIRAGAS VALIDATION MASTER</div>
+  </div>
+</section>
+  </div>
+  <footer class="footer">
+    <button class="nav-btn" id="prev" aria-label="Previous slide">←</button>
+    <div class="counter" id="counter" aria-live="polite">01<span class="of">/</span>51</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="scrubber" id="scrubber"></div>
+    <button class="nav-btn" id="next" aria-label="Next slide">→</button>
+  </footer>
+  <button class="side-nav prev" id="side-prev" aria-label="Previous slide" type="button"><span class="chev">‹</span></button>
+  <button class="side-nav next" id="side-next" aria-label="Next slide" type="button"><span class="chev">›</span></button>
+</div>
+<audio id="player" preload="auto"></audio>
+<div class="swipe-hint" id="swipe-hint">◂ swipe to navigate ▸</div>
+<div class="now-playing" id="now-playing">
+  <span class="eq"><span></span><span></span><span></span><span></span></span>
+  <span id="np-label">narration</span>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')],player=document.getElementById('player'),audioBtn=document.getElementById('audio-btn'),autoBtn=document.getElementById('auto-btn'),fsBtn=document.getElementById('fs-btn'),prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next'),sidePrev=document.getElementById('side-prev'),sideNext=document.getElementById('side-next'),counter=document.getElementById('counter'),bar=document.getElementById('bar'),scrubber=document.getElementById('scrubber'),npLabel=document.getElementById('np-label'),nowPlay=document.getElementById('now-playing');
+let cur=0,audioOn=false,autoOn=false;const N=slides.length;
+slides.forEach((s,i)=>{const p=document.createElement('div');p.className='pip';p.title=s.dataset.label||('slide '+(i+1));p.addEventListener('click',()=>goTo(i));scrubber.appendChild(p);});
+const pips=[...scrubber.children];
+function pad(n){return String(n).padStart(2,'0');}
+function updateUI(){counter.innerHTML=`${pad(cur+1)}<span class="of">/</span>${pad(N)}`;bar.style.width=`${100*(cur+1)/N}%`;pips.forEach((p,i)=>{p.classList.toggle('done',i<cur);p.classList.toggle('active',i===cur);});prevBtn.disabled=cur===0;nextBtn.disabled=cur===N-1;sidePrev.disabled=cur===0;sideNext.disabled=cur===N-1;const a=pips[cur];if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+function goTo(i){if(i<0||i>=N)return;slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');updateUI();if(audioOn)playSlideAudio();}
+function playSlideAudio(){const p=slides[cur].dataset.audio;if(!p){player.pause();nowPlay.classList.remove('on');return;}player.src=p;player.play().then(()=>{npLabel.textContent=slides[cur].dataset.label||'narration';nowPlay.classList.add('on');}).catch(()=>nowPlay.classList.remove('on'));}
+audioBtn.addEventListener('click',()=>{audioOn=!audioOn;audioBtn.classList.toggle('on',audioOn);audioBtn.innerHTML=`<span class="dot"></span>${audioOn?'AUDIO · ON':'AUDIO · OFF'}`;if(audioOn)playSlideAudio();else{player.pause();nowPlay.classList.remove('on');}});
+autoBtn.addEventListener('click',()=>{autoOn=!autoOn;autoBtn.classList.toggle('on',autoOn);autoBtn.innerHTML=`<span class="dot"></span>${autoOn?'AUTO · ON':'AUTO · OFF'}`;});
+fsBtn.addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();});
+player.addEventListener('ended',()=>{nowPlay.classList.remove('on');if(autoOn)goTo(cur+1);});
+prevBtn.addEventListener('click',()=>goTo(cur-1));
+nextBtn.addEventListener('click',()=>goTo(cur+1));
+sidePrev.addEventListener('click',()=>goTo(cur-1));
+sideNext.addEventListener('click',()=>goTo(cur+1));
+let _tx=null,_ty=null;
+document.addEventListener('touchstart',e=>{const t=e.changedTouches[0];_tx=t.clientX;_ty=t.clientY;},{passive:true});
+document.addEventListener('touchend',e=>{if(_tx===null)return;const t=e.changedTouches[0],dx=t.clientX-_tx,dy=t.clientY-_ty;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)goTo(cur+1);else goTo(cur-1);}_tx=_ty=null;},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();goTo(cur+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(cur-1);}else if(e.key==='Home')goTo(0);else if(e.key==='End')goTo(N-1);else if(e.key==='a'||e.key==='A')audioBtn.click();else if(e.key==='f'||e.key==='F')fsBtn.click();});
+document.addEventListener('click',e=>{const t=e.target.closest('.cover h1, .body-slide h2, .close-slide .manifesto');if(!t)return;if(!audioOn){audioOn=true;audioBtn.classList.add('on');audioBtn.innerHTML='<span class="dot"></span>AUDIO · ON';}playSlideAudio();});
+updateUI();
+</script>
+</body></html>
